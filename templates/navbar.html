@@ -1,0 +1,18 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="{% url 'show_book' %}">
+            <i class="bi bi-book-half me-2"></i> Library
+        </a>
+
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link px-3" href="{% url 'show_book' %}">Books</a>
+            <a class="nav-link px-3" href="{% url 'show_aouther' %}">Authors</a>
+            <a class="nav-link px-3" href="{% url 'show_aouther_book' %}">Author Books</a>
+            <a class="nav-link px-3" href="{% url 'show_member' %}">Members</a>
+            <a class="nav-link px-3" href="{% url 'show_manager' %}">Managers</a>
+            <a class="nav-link px-3" href="{% url 'show_customer' %}">Customers</a>
+        </div>
+
+    </div>
+</nav>

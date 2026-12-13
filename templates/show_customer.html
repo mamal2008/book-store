@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}show customer{% endblock title %}
+{% block content %}{% for i in all_customers %}
+<a href="{% url "customer_details" i.id %}"><h1>id:{{i.id}}</h1></a>
+{% endfor %}{% endblock content %}

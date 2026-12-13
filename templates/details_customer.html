@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Manager Details{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <a class="btn btn-secondary mb-3"
+       href="{% url 'show_customer' %}">
+        Go Back
+    </a>
+    <a class="btn btn-danger mb-3"
+       href="{% url 'delete_customer' customer.id %}">
+        Delete
+    </a>
+
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-3">Customer Details</h4>
+
+        <p><strong>ID:</strong> {{ customer.id }}</p>
+        <p><strong>Name:</strong> {{ customer.customer.name }}</p>
+        <p><strong>last name:</strong> {{ customer.customer.last_name }}</p>
+        <p><strong>book name:</strong> {{ customer.book_name.book_name }}</p>
+        <p><strong>quantity:</strong> {{ customer.quantity }}</p>
+    </div>
+
+</div>
+
+{% endblock content %}

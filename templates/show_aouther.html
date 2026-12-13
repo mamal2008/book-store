@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}show aouther{% endblock title %}
+{% block content %}{% for i in all_aouthers %}
+<a href="{% url "aouther_details" i.id %}"><h1>id:{{i.id}}</h1></a>
+{% endfor %}{% endblock content %}

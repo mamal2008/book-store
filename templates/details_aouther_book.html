@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Manager Details{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <a class="btn btn-secondary mb-3"
+       href="{% url 'show_aouther_book' %}">
+        Go Back
+    </a>
+    <a class="btn btn-danger mb-3"
+       href="{% url 'delete_aouther_book' aouther_book.id %}">
+        Delete
+    </a>
+
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-3">Aouther Book Details</h4>
+
+        <p><strong>ID:</strong> {{ aouther_book.id }}</p>
+        <p><strong>Book Name:</strong> {{ aouther_book.book_name }}</p>
+        <p><strong>Aouther Name:</strong> {{ aouther_book.aouther.book }}</p>
+        <p><strong>Pages:</strong> {{ aouther_book.pages }}</p>
+    </div>
+
+</div>
+
+{% endblock content %}

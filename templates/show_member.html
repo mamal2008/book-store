@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}show member{% endblock title %}
+{% block content %}{% for i in all_members %}
+<a href="{% url "member_details" i.id %}"><h1>id:{{i.id}}</h1></a>
+{% endfor %}{% endblock content %}
