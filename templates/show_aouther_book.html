@@ -1,5 +1,26 @@
 {% extends "base.html" %}
-{% block title %}show aouther book{% endblock title %}
-{% block content %}{% for i in all_aouther_books %}
-<a href="{% url "aouther_book_details" i.id %}"><h1>id:{{i.id}}</h1></a>
-{% endfor %}{% endblock content %}
+
+{% block title %}Show Author Books{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <a class="btn btn-success mb-3"
+       href="{% url 'create_aouther_book' %}">
+        Create
+    </a>
+
+
+    {% for i in all_aouther_books %}
+        <div class="card shadow-sm mb-3 p-3">
+            <a href="{% url 'aouther_book_details' i.id %}"
+               class="text-decoration-none">
+                <h5 class="mb-0">ID: {{ i.id }}</h5>
+            </a>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock content %}

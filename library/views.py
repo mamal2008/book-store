@@ -1,5 +1,29 @@
 from django.shortcuts import render, redirect
 from .models import *
+from .forms import *
+from django.contrib import messages
+
+#show home
+
+def show_home(request):
+    return render(request,'show_home.html')
+
+
+
+
+# create book
+
+
+def create_book(request):
+    if request.method == "POST":
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you add a book")
+            return redirect('show_book')
+    else:
+        form = BookForm()
+    return render(request, 'create_book.html', {"form": form})
 
 # show book
 
@@ -15,12 +39,26 @@ def book_details(request, id):
     book = Book.objects.get(pk=id)
     return render(request, 'details_book.html', {"book": book})
 
-# delete aouther
+# delete book
 
 
 def delete_book(request, id):
     Book.objects.get(pk=id).delete()
     return redirect('show_book')
+
+# create aouther
+
+
+def create_aouther(request):
+    if request.method == "POST":
+        form = AoutherForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you add a aouther")
+            return redirect('show_aouther')
+    else:
+         form = AoutherForm()
+    return render(request, 'create_aouther.html', {"form": form})
 
 # show aouther
 
@@ -43,6 +81,20 @@ def delete_aouther(request, id):
     Aouther.objects.get(pk=id).delete()
     return redirect('show_aouther')
 
+# create aouther book
+
+
+def create_aouther_book(request):
+    if request.method == "POST":
+        form = AoutherBookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you add a aouther book")
+            return redirect('show_aouther_book')
+    else:
+        form = AoutherBookForm()
+    return render(request, 'create_aouther_book.html', {"form": form})
+
 # show aouther book
 
 
@@ -63,6 +115,20 @@ def aouther_book_details(request, id):
 def delete_aouther_book(request, id):
     AoutherBook.objects.get(pk=id).delete()
     return redirect('show_aouther_book')
+
+# create member
+
+
+def create_member(request):
+    if request.method == "POST":
+        form = MemberForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you add a member")
+            return redirect('show_member')
+    else:
+        form = MemberForm()
+    return render(request, 'create_member.html', {"form": form})
 
 # show member
 
@@ -85,6 +151,20 @@ def delete_member(request, id):
     Member.objects.get(pk=id).delete()
     return redirect('show_member')
 
+# create customer
+
+
+def create_customer(request):
+    if request.method == "POST":
+        form = CustomerForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you add a customer")
+            return redirect('show_customer')
+    else:
+        form = CustomerForm()
+    return render(request, 'create_customer.html', {"form": form})
+
 # show customer
 
 
@@ -105,6 +185,20 @@ def customer_details(request, id):
 def delete_customer(request, id):
     Customer.objects.get(pk=id).delete()
     return redirect('show_customer')
+
+# create manager
+
+
+def create_manager(request):
+    if request.method == "POST":
+        form = ManagerForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you add a manager")
+            return redirect('show_manager')
+    else:
+        form = ManagerForm()
+    return render(request, 'create_manager.html', {"form": form})
 
 # show manager
 

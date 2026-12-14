@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Create Book{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="mb-3">Create Book</h3>
+    <a class="btn btn-secondary mb-3"
+       href="{% url 'show_book' %}">
+        Go back
+    </a>
+
+    <form action="" method="post" class="p-4 border rounded shadow-sm">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="submit" value="Add Book"
+               class="btn btn-success">
+
+    </form>
+</div>
+
+{% endblock content %}

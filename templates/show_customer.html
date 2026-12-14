@@ -1,5 +1,26 @@
+
 {% extends "base.html" %}
-{% block title %}show customer{% endblock title %}
-{% block content %}{% for i in all_customers %}
-<a href="{% url "customer_details" i.id %}"><h1>id:{{i.id}}</h1></a>
-{% endfor %}{% endblock content %}
+
+{% block title %}Show Customer{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <a class="btn btn-success mb-3"
+       href="{% url 'create_customer' %}">
+        Create
+    </a>
+
+    {% for i in all_customers %}
+        <div class="card shadow-sm mb-3 p-3">
+            <a href="{% url 'customer_details' i.id %}"
+               class="text-decoration-none">
+                <h5 class="mb-0">ID: {{ i.id }}</h5>
+            </a>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock content %}

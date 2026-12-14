@@ -22,4 +22,11 @@ urlpatterns = [
     path('delete_member/<int:id>', delete_member, name="delete_member"),
     path('delete_customer/<int:id>', delete_customer, name="delete_customer"),
     path('delete_manager/<int:id>', delete_manager, name="delete_manager"),
+    
+    path('create_book/',create_book,name="create_book"),
+    path('create_aouther/',create_aouther,name="create_aouther"),
+    path('create_aouther_book/',create_aouther_book,name="create_aouther_book"),
+    path('create_member/',create_member,name="create_member"),
+    path('create_customer/',create_customer,name="create_customer"),
+    path('create_manager/',create_manager,name="create_manager"),
 ]
