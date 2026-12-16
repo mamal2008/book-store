@@ -35,9 +35,11 @@ class AoutherBook(models.Model):
 
 
 class Member(models.Model):
-    female = models.CharField(max_length=20)
+    general_items=[('female','female'),('male','male')]
+    general = models.CharField(choices=general_items)
     name = models.CharField(max_length=20)
     last_name = models.CharField(max_length=20)
+    birthday=models.DateField()
 
     def __str__(self):
         return f"{self.name} {self.last_name}"
