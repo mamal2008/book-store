@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Update Manager{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <a class="btn btn-secondary mb-3"
+       href="{% url 'show_manager' %}">
+        Go back
+    </a>
+    <h3 class="mb-3">Update Manager</h3>
+
+    <form action="" method="post" class="p-4 border rounded shadow-sm">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="submit" value="update manager"
+               class="btn btn-warning">
+
+    </form>
+</div>
+
+{% endblock content %}

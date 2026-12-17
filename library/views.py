@@ -39,6 +39,21 @@ def book_details(request, id):
     book = Book.objects.get(pk=id)
     return render(request, 'details_book.html', {"book": book})
 
+#update book 
+
+
+def update_book(request,id):
+    book=Book.objects.get(pk=id)
+    if request.method == "POST":
+        form=BookForm(request.POST,instance=book)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you update a book")
+            return redirect('book_details',id)
+    else:
+        form=BookForm(instance=book)
+    return render(request,'update_book.html',{'form':form})
+
 # delete book
 
 
@@ -74,6 +89,20 @@ def aouther_details(request, id):
     aouther = Aouther.objects.get(pk=id)
     return render(request, 'details_aouther.html', {"aouther": aouther})
 
+#update aouther
+
+
+def update_aouther(request,id):
+    aouther=Aouther.objects.get(pk=id)
+    if request.method == "POST":
+        form=AoutherForm(request.POST,instance=aouther)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you update a aouther")
+            return redirect('aouther_details',id)
+    else:
+        form=AoutherForm(instance=aouther)
+    return render(request,'update_aouther.html',{'form':form})
 # delete aouther
 
 
@@ -109,6 +138,20 @@ def aouther_book_details(request, id):
     aouther_book = AoutherBook.objects.get(pk=id)
     return render(request, 'details_aouther_book.html', {"aouther_book": aouther_book})
 
+#update aouther book 
+
+
+def update_aouther_book(request,id):
+    aouther_book=AoutherBook.objects.get(pk=id)
+    if request.method == "POST":
+        form=AoutherBookForm(request.POST,instance=AoutherBook)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you update a  aouther book")
+            return redirect('aouther_book_details',id)
+    else:
+        form=AoutherBookForm(instance=aouther_book)
+    return render(request,'update_aouther_book.html',{'form':form})
 # delete aouther book
 
 
@@ -143,6 +186,21 @@ def show_member(request):
 def member_details(request, id):
     member = Member.objects.get(pk=id)
     return render(request, 'details_member.html', {"member": member})
+
+#update member
+
+
+def update_member(request,id):
+    member=Member.objects.get(pk=id)
+    if request.method == "POST":
+        form=MemberForm(request.POST,instance=member)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you update a member")
+            return redirect('member_details',id)
+    else:
+        form=MemberForm(instance=member)
+    return render(request,'update_member.html',{'form':form})
 
 # delete member
 
@@ -179,6 +237,21 @@ def customer_details(request, id):
     customer = Customer.objects.get(pk=id)
     return render(request, 'details_customer.html', {"customer": customer})
 
+#update customer 
+
+
+def update_customer(request,id):
+    customer=Customer.objects.get(pk=id)
+    if request.method == "POST":
+        form=CustomerForm(request.POST,instance=customer)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you update a customer")
+            return redirect('customer_details',id)
+    else:
+        form=CustomerForm(instance=customer)
+    return render(request,'update_customer.html',{'form':form})
+
 # delete customer
 
 
@@ -213,6 +286,21 @@ def show_manager(request):
 def manager_details(request, id):
     manager = Manager.objects.get(pk=id)
     return render(request, 'details_manager.html', {"manager": manager})
+
+#update manager 
+
+
+def update_manager(request,id):
+    manager=Manager.objects.get(pk=id)
+    if request.method == "POST":
+        form=ManagerForm(request.POST,instance=manager)
+        if form.is_valid():
+            form.save()
+            messages.success(request,"you update a manager")
+            return redirect('manager_details',id)
+    else:
+        form=ManagerForm(instance=manager)
+    return render(request,'update_manager.html',{'form':form})
 
 # delete manager
 
