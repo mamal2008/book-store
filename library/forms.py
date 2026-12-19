@@ -25,6 +25,16 @@ class MemberForm(forms.ModelForm):
         model = Member
         fields = "__all__"
 
+        widgets={
+            'birthday':forms.DateInput(
+            attrs={
+                'type': 'date',
+                'class': 'form-control',
+                'placeholder': 'age'
+            }
+        )
+        }
+
 
 class CustomerForm(forms.ModelForm):
     class Meta:

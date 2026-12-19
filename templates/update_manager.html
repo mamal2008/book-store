@@ -5,11 +5,13 @@
 {% block content %}
 
 <div class="container mt-4">
+
     <h3 class="mb-3">Update Manager</h3>
     <a class="btn btn-secondary mb-3"
        href="{% url 'manager_details' manager.id %}">
         Go back
     </a>
+
 
     <form action="" method="post" class="p-4 border rounded shadow-sm">
         {% csrf_token %}
@@ -18,6 +20,7 @@
 
         <input type="submit" value="update"
                class="btn btn-success">
+
 
     </form>
 </div>
