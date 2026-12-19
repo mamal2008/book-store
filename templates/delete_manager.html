@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Manager{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card border-danger shadow-sm">
+
+                <div class="card-header bg-danger text-white text-center">
+                    <h4 class="mb-0">
+                        <i class="bi bi-trash me-2"></i>
+                        Delete Manager
+                    </h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+
+                    <i class="bi bi-exclamation-triangle text-danger display-3 mb-3"></i>
+
+                    <h5 class="mb-3">Are you sure?</h5>
+
+                    <p class="text-muted">
+                        Do you really want to delete this manager?
+                    </p>
+
+                    <h5 class="fw-bold mb-4">
+                        {{ manager }}
+                    </h5>
+
+                    <form action="" method="POST">
+                        {% csrf_token %}
+
+                        <a href="{% url 'manager_details' manager.id %}"
+                           class="btn btn-secondary me-2">
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Go Back
+                        </a>
+
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>
+                            Confirm Delete
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

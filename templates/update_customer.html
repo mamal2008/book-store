@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Update Customer{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="mb-3">Update Customer</h3>
+    <a class="btn btn-secondary mb-3"
+       href="{% url 'customer_details' customer.id %}">
+        Go back
+    </a>
+
+    <form action="" method="post" class="p-4 border rounded shadow-sm">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="submit" value="update"
+               class="btn btn-success">
+
+    </form>
+</div>
+
+{% endblock content %}
