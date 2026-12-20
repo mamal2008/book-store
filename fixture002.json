@@ -1,0 +1,84 @@
+[
+    {
+        "model": "library.aouther",
+        "pk": 4,
+        "fields": {
+            "name": "sadegh hedait",
+            "nationality": "persian"
+        }
+    },
+    {
+        "model": "library.aouther",
+        "pk": 6,
+        "fields": {
+            "name": "sheksipear",
+            "nationality": "british"
+        }
+    },
+    {
+        "model": "library.aouther",
+        "pk": 7,
+        "fields": {
+            "name": "mohammad",
+            "nationality": "saudi"
+        }
+    },
+    {
+        "model": "library.member",
+        "pk": 2,
+        "fields": {
+            "general": "unknow",
+            "name": "ali",
+            "last_name": "shariary",
+            "birthday": "2000-01-01"
+        }
+    },
+    {
+        "model": "library.member",
+        "pk": 3,
+        "fields": {
+            "general": "unknow",
+            "name": "dina",
+            "last_name": "abassi",
+            "birthday": "2000-01-01"
+        }
+    },
+    {
+        "model": "library.member",
+        "pk": 4,
+        "fields": {
+            "general": "unknow",
+            "name": "zahra",
+            "last_name": "zohraby",
+            "birthday": "2000-01-01"
+        }
+    },
+    {
+        "model": "library.member",
+        "pk": 5,
+        "fields": {
+            "general": "unknow",
+            "name": "mohammad",
+            "last_name": "mohammadi",
+            "birthday": "2000-01-01"
+        }
+    },
+    {
+        "model": "library.member",
+        "pk": 7,
+        "fields": {
+            "general": "unknow",
+            "name": "morteza",
+            "last_name": "mohseni",
+            "birthday": "2000-01-01"
+        }
+    },
+    {
+        "model": "library.manager",
+        "pk": 6,
+        "fields": {
+            "manager": 3,
+            "salary": "111.001"
+        }
+    }
+]

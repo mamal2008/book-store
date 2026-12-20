@@ -18,10 +18,7 @@
        href="{% url 'delete_member' member.id %}">
         Delete
     </a>
-    <a class="btn btn-success mb-3"
-       href="{% url 'update_member' member.id %}">
-        Update
-    </a>
+
 
     <div class="card shadow-sm p-4">
         <h4 class="mb-3">Member Details</h4>
@@ -30,7 +27,7 @@
         <p><strong>General:</strong> {{ member.general }}</p>
         <p><strong>Name:</strong> {{ member.name }}</p>
         <p><strong>last name:</strong> {{ member.last_name }}</p>
-        <p><strong>Brithday:</strong> {{ member.birtday }}</p>
+        <p><strong>Brithday:</strong> {{ member.birthday }}</p>
     </div>
 
 </div>

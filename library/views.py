@@ -3,6 +3,10 @@ from .models import *
 from .forms import *
 from django.contrib import messages
 from django.views import View
+from django.views.generic import *
+from django.urls import reverse_lazy
+
+
 # show home
 
 
@@ -13,286 +17,241 @@ class Home(View):
 
 # create book
 
-class CreateBook(View):
-    def post(self, request):
-        form = BookForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you add a book")
-            return redirect('show_book')
-
-    def get(self, request):
-        form = BookForm()
-        return render(request, 'create_book.html', {"form": form})
+class CreateBook(CreateView):
+    model=Book
+    template_name="create_book.html"
+    form_class=BookForm
+    success_url=reverse_lazy("show_book")
+    
+    def form_valid(self, form):
+        messages.success(self.request,'you add a book')
+        return super().form_valid(form)
+    
 
 
 # show book
 
-
-class ShowBook(View):
-    def get(self, request):
-        all_books = Book.objects.all()
-        return render(request, 'show_book.html', {"all_books": all_books})
+class ShowBook(ListView):
+    model=Book
+    template_name="show_book.html"
+    context_object_name="all_books"
+    
 # details book
 
-
-class BookDetalis(View):
-    def get(self, request, id):
-        book = Book.objects.get(pk=id)
-        return render(request, 'details_book.html', {"book": book})
-
-#update book 
-
-
-def update_book(request,id):
-    book=Book.objects.get(pk=id)
-    if request.method == "POST":
-        form=BookForm(request.POST,instance=book)
-        if form.is_valid():
-            form.save()
-            messages.success(request,"you update a book")
-            return redirect('book_details',id)
-    else:
-        form=BookForm(instance=book)
-    return render(request,'update_book.html',{'form':form})
+class BookDetails(DetailView):
+    model=Book
+    template_name="details_book.html"
+    context_object_name="book"
+    pk_url_kwarg="id"
 
 # delete book
 
-class DeleteBook(View):
-    def post(self,request,id):
-        Book.objects.get(pk=id).delete()
-        return redirect("show_book")
-    def get(self,request,id):
-        book=Book.objects.get(pk=id)
-        return render(request,'delete_book.html',{"book":book})
+class DeleteBook(DeleteView):
+    model=Book
+    template_name="delete_book.html"
+    success_url=reverse_lazy("show_book")
+    pk_url_kwarg="id"
+        
+    def form_valid(self, form):
+        messages.success(self.request,'you delete a book')
+        return super().form_valid(form)
 
 #update book
 
-class UpdateBook(View):
-    def post(self,request,id):
-        book=Book.objects.get(pk=id)
-        form=BookForm(request.POST,instance=book)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you update a book")
-            return redirect("book_details",id=id)
-        else:
-            messages.error(request, "not valid")
-            return render(request, 'update_book.html', {'form': form,"book":book})
-    def get(self,request,id):
-        book=Book.objects.get(pk=id)
-        form=BookForm(instance=book)
-        return render(request,'update_book.html',{"form":form,"book":book})
+class UpdateBook(UpdateView):
+    model=Book
+    template_name="update_book.html"
+    form_class=BookForm
+    pk_url_kwarg="id"
+    context_object_name="book"
+    
+    def get_success_url(self):
+        return reverse_lazy("book_details",kwargs={"id":self.object.id})
+    
+        
+    def form_valid(self, form):
+        messages.success(self.request,'you update a book')
+        return super().form_valid(form)
     
 # create aouther
 
-class CreateAouther(View):
-    def post(self, request):
-        form = AoutherForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you add a aouther")
-            return redirect('show_aouther')
-
-    def get(self, request):
-        form = AoutherForm()
-        return render(request, 'create_aouther.html', {"form": form})
+class CreateAouther(CreateView):
+    model=Aouther
+    form_class=AoutherForm
+    template_name="create_aouther.html"
+    success_url=reverse_lazy("show_aouther")
+    
+        
+    def form_valid(self, form):
+        messages.success(self.request,'you add a aouther')
+        return super().form_valid(form)
 
 # show aouther
 
-class ShowAouther(View):
-    def get(self, request):
-        all_aouthers = Aouther.objects.all()
-        return render(request, 'show_aouther.html', {"all_aouthers": all_aouthers})
+class ShowAouther(ListView):
+    model=Aouther
+    template_name="show_aouther.html"
+    context_object_name="all_aouthers"
 
 # details aouther
 
-class AoutherDetails(View):
-    def get(self, request, id):
-        aouther = Aouther.objects.get(pk=id)
-        return render(request, 'details_aouther.html', {"aouther": aouther})
+class AoutherDetails(DetailView):
+    model=Aouther
+    template_name="details_aouther.html"
+    context_object_name="aouther"
+    pk_url_kwarg="id"
 
-#update aouther
-
-
-def update_aouther(request,id):
-    aouther=Aouther.objects.get(pk=id)
-    if request.method == "POST":
-        form=AoutherForm(request.POST,instance=aouther)
-        if form.is_valid():
-            form.save()
-            messages.success(request,"you update a aouther")
-            return redirect('aouther_details',id)
-    else:
-        form=AoutherForm(instance=aouther)
-    return render(request,'update_aouther.html',{'form':form})
 # delete aouther
 
-class DeleteAouther(View):
-    def post(self,request,id):
-        Aouther.objects.get(pk=id).delete()
-        return redirect("show_aouther")
-    def get(self,request,id):
-        aouther=Aouther.objects.get(pk=id)
-        return render(request,'delete_aouther.html',{"aouther":aouther})
+class DeleteAouther(DeleteView):
+    model=Aouther
+    template_name="delete_aouther.html"
+    context_object_name="aouther"
+    pk_url_kwarg="id"
+    success_url=reverse_lazy("show_aouther")
+    
+    def form_valid(self, form):
+        messages.success(self.request,'you delete a aouther')
+        return super().form_valid(form)
+
+
 #update aouther
 
-class UpdateAouther(View):
-    def post(self,request,id):
-        aouther=Aouther.objects.get(pk=id)
-        form=AoutherForm(request.POST,instance=aouther)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you update a aouther")
-            return redirect("aouther_details",id=id)
-        else:
-            messages.error(request, "not valid")
-            return render(request, 'update_aouther.html', {'form': form,"aouther":aouther})
-    def get(self,request,id):
-        aouther=Aouther.objects.get(pk=id)
-        form=AoutherForm(instance=aouther)
-        return render(request,'update_aouther.html',{"form":form,"aouther":aouther})
+class UpdateAouther(UpdateView):
+    model=Aouther
+    form_class=AoutherForm
+    template_name="update_aouther.html"
+    context_object_name="aouther"
+    pk_url_kwarg="id"
+    
+    def get_success_url(self):
+        return reverse_lazy("aouther_details",kwargs={"id":self.object.id})
+    
+    def form_valid(self, form):
+        messages.success(self.request,'you update a aouther')
+        return super().form_valid(form)
+    
+
     
 # create aouther book
 
-class CreateAoutherBook(View):
-    def post(self, request):
-        form = AoutherBookForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you add a aouther book")
-            return redirect('show_aouther_book')
+class CreateAoutherBook(CreateView):
+    model=AoutherBook
+    form_class=AoutherBookForm
+    success_url=reverse_lazy("show_aouther_book")
+    template_name="create_aouther_book.html"
+    
+    def form_valid(self, form):
+        messages.success(self.request,'you create a aouther book')
+        return super().form_valid(form)
 
-    def get(self, request):
-        form = AoutherBookForm()
-        return render(request, 'create_aouther_book.html', {"form": form})
 
 # show aouther book
 
-class ShowAoutherBook(View):
-    def get(self, request):
-        all_aouther_books = AoutherBook.objects.all()
-        return render(request, 'show_aouther_book.html', {"all_aouther_books": all_aouther_books})
+class ShowAoutherBook(ListView):
+    model=AoutherBook
+    template_name="show_aouther_book.html"
+    context_object_name="all_aouther_books"
+
 
 # details aouther book
 
-class AoutherBookDetails(View):
-    def get(self, request, id):
-        aouther_book = AoutherBook.objects.get(pk=id)
-        return render(request, 'details_aouther_book.html', {"aouther_book": aouther_book})
+class AoutherBookDetails(DetailView):
+    model=AoutherBook
+    template_name="details_aouther_book.html"
+    context_object_name="aouther_book"
+    pk_url_kwarg="id"
+    
+
 
 #update aouther book 
 
+class UpdateAoutherBook(UpdateView):
+    model=AoutherBook
+    form_class=AoutherBookForm
+    pk_url_kwarg="id"
+    context_object_name="aouther_book"
+    template_name="update_aouther_book.html"
+    
+    def get_success_url(self):
+        return reverse_lazy("aouther_book_details",kwargs={"id":self.object.id})
+    
+    def form_valid(self, form):
+        messages.success(self.request,"you update a aouther book")
+        return super().form_valid(form)
+    
 
-def update_aouther_book(request,id):
-    aouther_book=AoutherBook.objects.get(pk=id)
-    if request.method == "POST":
-        form=AoutherBookForm(request.POST,instance=AoutherBook)
-        if form.is_valid():
-            form.save()
-            messages.success(request,"you update a  aouther book")
-            return redirect('aouther_book_details',id)
-    else:
-        form=AoutherBookForm(instance=aouther_book)
-    return render(request,'update_aouther_book.html',{'form':form})
 # delete aouther book
 
-class DeleteAoutherBook(View):
-    def post(self,request,id):
-        AoutherBook.objects.get(pk=id).delete()
-        return redirect("show_aouther_book")
-    def get(self,request,id):
-        aouther_book=AoutherBook.objects.get(pk=id)
-        return render(request,'delete_aouther_book.html',{"aouther_book":aouther_book})
-#update aouther book
-
-class UpdateAoutherBook(View):
-    def post(self,request,id):
-        aouther_book=AoutherBook.objects.get(pk=id)
-        form=AoutherBookForm(request.POST,instance=aouther_book)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you update a aouther book")
-            return redirect("book_details",id=id)
-        else:
-            messages.error(request, "not valid")
-            return render(request, 'update_aouther_book.html', {'form': form,"aouther_book":aouther_book})
-    def get(self,request,id):
-        aouther_book=AoutherBook.objects.get(pk=id)
-        form=AoutherBookForm(instance=aouther_book)
-        return render(request,'update_aouther_book.html',{"form":form,"aouther_book":aouther_book})
+class DeleteAoutherBook(DeleteView):
+    model=AoutherBook
+    success_url=reverse_lazy("show_aouther_book")
+    template_name="delete_aouther_book.html"
+    context_object_name="aouther_book"
+    pk_url_kwarg="id"
     
+    def form_valid(self, form):
+        messages.success(self.request,"you update a aouther book")    
+        return super().form_valid(form)
+    
+
+
 # create member
 
-class CreateMember(View):
-    def post(self, request):
-        form = MemberForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you add a member")
-            return redirect('show_membre')
+class CreateMember(CreateView):
+    model=Member
+    form_class=MemberForm
+    template_name="create_member.html"
+    success_url=reverse_lazy("show_member")
 
-    def get(self, request):
-        form = MemberForm()
-        return render(request, 'create_member.html', {"form": form})
 
 # show member
 
-class ShowMember(View):
-    def get(self, request):
-        all_members = Member.objects.all()
-        return render(request, 'show_member.html', {"all_members": all_members})
+class ShowMember(ListView):
+    model=Member
+    context_object_name="all_members"
+    template_name="show_member.html"
+    
 
 # details member
 
-class MemberDetails(View):
-    def get(self, request, id):
-        member = Member.objects.get(pk=id)
-        return render(request, 'details_member.html', {"member": member})
-
-#update member
-
-
-def update_member(request,id):
-    member=Member.objects.get(pk=id)
-    if request.method == "POST":
-        form=MemberForm(request.POST,instance=member)
-        if form.is_valid():
-            form.save()
-            messages.success(request,"you update a member")
-            return redirect('member_details',id)
-    else:
-        form=MemberForm(instance=member)
-    return render(request,'update_member.html',{'form':form})
+class MemberDetails(DetailView):
+    model=Member
+    template_name="details_member.html"
+    context_object_name="member"
+    pk_url_kwarg="id"
 
 # delete member
 
-class DeleteMember(View):
-    def post(self,request,id):
-        Member.objects.get(pk=id).delete()
-        return redirect("show_member")
-    def get(self,request,id):
-        member=Member.objects.get(pk=id)
-        return render(request,'delete_member.html',{"member":member})
+class DeleteMember(DeleteView):
+    model=Member
+    context_object_name="member"
+    template_name="delete_member.html"
+    pk_url_kwarg="id"
+    
+    def form_valid(self, form):
+        messages.success(self.request,"you delete a member")
+        return super().form_valid(form)
+    
+    def get_success_url(self):
+        return reverse_lazy("show_member")
 
 #update member
 
-class UpdateMember(View):
-    def post(self,request,id):
-        member=Member.objects.get(pk=id)
-        form=MemberForm(request.POST,instance=member)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "you update a member")
-            return redirect("member_details",id=id)
-        else:
-            messages.error(request, "not valid")
-            return render(request, 'update_member.html', {'form': form,"member":member})
-    def get(self,request,id):
-        member=Member.objects.get(pk=id)
-        form=MemberForm(instance=member)
-        return render(request,'update_member.html',{"form":form,"member":member})
+class UpdateMember(UpdateView):
+    model=Member
+    form_class=MemberForm
+    template_name="update_member.html"
+    context_object_name="member"
+    pk_url_kwarg="id"
     
+    def form_valid(self, form):
+        messages.success(self.request,"you delete a member")
+        return super().form_valid(form)
+    
+    def get_success_url(self):
+        return reverse_lazy("member_details",kwargs={"id":self.object.id})
+
 # create customer
 
 class CreateCustomer(View):

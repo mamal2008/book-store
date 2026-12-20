@@ -9,7 +9,7 @@ urlpatterns = [
     path('customer/', ShowCustomer.as_view(), name="show_customer"),
     path('manager/', ShowManager.as_view(), name="show_manager"),
 
-    path('book_details/<int:id>', BookDetalis.as_view(), name="book_details"),
+    path('book_details/<int:id>', BookDetails.as_view(), name="book_details"),
     path('aouther_details/<int:id>', AoutherDetails.as_view(), name="aouther_details"),
     path('aouther_book_details/<int:id>',AoutherBookDetails.as_view(), name="aouther_book_details"),
     path('member_details/<int:id>', MemberDetails.as_view(), name="member_details"),
